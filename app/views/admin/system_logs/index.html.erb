@@ -1,0 +1,26 @@
+<% content_for :page_title, "System Logs" %>
+
+<div class="admin-container" style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 12px; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.9rem; line-height: 1.5; overflow: hidden;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+    <h3 style="color: #569cd6; margin: 0;">Server Log (<%= Rails.env %>.log)</h3>
+    <span style="color: #6a9955;">Showing last 200 lines</span>
+  </div>
+  
+  <div class="log-viewer" style="height: 600px; overflow-y: auto; white-space: pre-wrap; word-break: break-all; padding: 10px; background: #000; border-radius: 8px;">
+    <%= @logs %>
+  </div>
+</div>
+
+<div style="margin-top: 20px; text-align: right;">
+  <%= link_to "Refresh Logs", admin_system_logs_path, class: "btn-sub", style: "background: #333; color: white; border: none;" %>
+</div>
+
+<script>
+  // 로드 시 스크롤을 맨 아래로 이동
+  document.addEventListener("turbo:load", function() {
+    const viewer = document.querySelector(".log-viewer");
+    if (viewer) {
+      viewer.scrollTop = viewer.scrollHeight;
+    }
+  });
+</script>

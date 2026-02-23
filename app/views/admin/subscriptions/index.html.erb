@@ -1,0 +1,39 @@
+<% content_for :page_title, "User Management" %>
+<div class="admin-page">
+  <div class="page-header">
+    <h1>관리자 : 사용자 구독 관리</h1>
+    <p>가입된 모든 사용자의 구독 상태를 관리합니다.</p>
+  </div>
+
+  <div class="admin-container">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>이메일</th>
+          <th>현재 플랜</th>
+          <th>가입일시</th>
+          <th>관리</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @users.each do |user| %>
+          <tr class="<%= 'is-admin' if user.admin? %>">
+            <td><%= user.id %></td>
+            <td><%= user.email %> <%= "(Admin)" if user.admin? %></td>
+            <td>
+              <span class="plan-badge <%= user.plan %>"><%= user.plan.capitalize %></span>
+            </td>
+            <td><%= user.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+            <td>
+              <% unless user.free? || user.admin? %>
+                <%= button_to "구독 취소", cancel_admin_subscription_path(user), method: :patch, 
+                    data: { confirm: "정말 취소하시겠습니까?" }, class: "btn-cancel-mini" %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

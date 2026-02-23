@@ -1,0 +1,46 @@
+<% content_for :page_title, "Dashboard Overview" %>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <span class="stat-label">Total Users</span>
+    <span class="stat-value"><%= @total_users %></span>
+    <span class="stat-badge badge-blue">Growth: +<%= @total_users %> users</span>
+  </div>
+  
+  <div class="stat-card">
+    <span class="stat-label">Premium Subscribers</span>
+    <span class="stat-value"><%= @basic_users + @pro_users %></span>
+    <span class="stat-badge badge-green">Conversion: <%= @total_users > 0 ? ((@basic_users + @pro_users).to_f / @total_users * 100).round(1) : 0 %>%</span>
+  </div>
+  
+  <div class="stat-card">
+    <span class="stat-label">Estimated Monthly Revenue</span>
+    <span class="stat-value">₩<%= number_with_delimiter(@total_revenue) %></span>
+    <span class="stat-badge badge-green">Current Billing Cycle</span>
+  </div>
+</div>
+
+<div class="admin-container" style="background: white; border-radius: 12px; padding: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+  <h3>Recent User Registrations</h3>
+  <table class="admin-table" style="margin-top: 15px;">
+    <thead>
+      <tr>
+        <th>Email</th>
+        <th>Plan</th>
+        <th>Joined At</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @recent_users.each do |user| %>
+        <tr>
+          <td><%= user.email %></td>
+          <td><span class="plan-badge <%= user.plan %>"><%= user.plan.capitalize %></span></td>
+          <td><%= user.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <div style="margin-top: 20px; text-align: right;">
+    <%= link_to "View All Users →", admin_subscriptions_path, style: "color: #1877f2; text-decoration: none; font-size: 0.9rem; font-weight: 600;" %>
+  </div>
+</div>

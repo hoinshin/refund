@@ -1,0 +1,35 @@
+<div class="subscription-page">
+  <div class="subscription-header">
+    <h1>구독 요금제 선택</h1>
+    <p>필요에 맞는 최적의 플랜을 선택하고 모든 혜택을 누리세요.</p>
+  </div>
+
+  <div class="pricing-container">
+    <% @plans.each do |key, plan| %>
+      <div class="pricing-card <%= 'current-plan' if current_user.plan == key.to_s %>">
+        <div class="card-header">
+          <h2 class="plan-name"><%= plan[:name] %></h2>
+          <div class="plan-price">
+            <span class="currency">₩</span>
+            <span class="amount"><%= plan[:price] %></span>
+            <span class="period">/월</span>
+          </div>
+        </div>
+        
+        <ul class="plan-features">
+          <% plan[:features].each do |feature| %>
+            <li><i class="check-icon">✓</i> <%= feature %></li>
+          <% end %>
+        </ul>
+
+        <div class="card-footer">
+          <% if current_user.plan == key.to_s %>
+            <button class="btn-current" disabled>현재 이용 중</button>
+          <% else %>
+            <%= button_to "플랜 선택하기", subscription_path(key), method: :patch, class: "btn-select" %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

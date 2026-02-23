@@ -1,0 +1,50 @@
+<div class="blog-index">
+  <header class="blog-header">
+    <h1>Our Blog</h1>
+    <p>Latest updates and stories from ReFund team.</p>
+  </header>
+
+  <div class="posts-grid">
+    <% if @posts.any? %>
+      <% @posts.each do |post| %>
+        <article class="post-card">
+          <div class="post-content">
+            <span class="post-date"><%= post.created_at.strftime("%B %d, %Y") %></span>
+            <h2><%= link_to post.title, post_path(post) %></h2>
+            <p><%= truncate(post.content, length: 150) %></p>
+            <div class="post-footer">
+              <span class="author">By <%= post.user.email.split('@').first %></span>
+              <%= link_to "Read More →", post_path(post), class: "read-more" %>
+            </div>
+          </div>
+        </article>
+      <% end %>
+    <% else %>
+      <div class="no-posts">
+        <p>No posts available yet. Check back soon!</p>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<style>
+.blog-index { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+.blog-header { text-align: center; margin-bottom: 60px; }
+.blog-header h1 { font-size: 3rem; font-weight: 800; color: #1a1a1a; margin-bottom: 15px; }
+.blog-header p { font-size: 1.25rem; color: #666; }
+
+.posts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; }
+.post-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s; border: 1px solid #eee; }
+.post-card:hover { transform: translateY(-10px); }
+.post-content { padding: 30px; }
+.post-date { font-size: 0.85rem; color: #999; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.post-card h2 { margin: 15px 0; font-size: 1.5rem; line-height: 1.3; }
+.post-card h2 a { text-decoration: none; color: #1a1a1a; transition: color 0.2s; }
+.post-card h2 a:hover { color: #007bff; }
+.post-card p { color: #555; line-height: 1.6; margin-bottom: 20px; font-size: 0.95rem; }
+
+.post-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; border-top: 1px solid #f0f0f0; }
+.author { font-size: 0.85rem; color: #777; font-weight: 500; }
+.read-more { font-size: 0.9rem; font-weight: 700; color: #007bff; text-decoration: none; }
+.no-posts { grid-column: 1 / -1; text-align: center; padding: 100px 0; color: #999; }
+</style>

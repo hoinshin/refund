@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Admin Dashboard - Re Fund</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "admin_dashboard", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="admin-body">
+    <div class="admin-wrapper">
+      <aside class="admin-sidebar">
+        <div class="sidebar-header">
+          <%= link_to "ReFund Admin", admin_root_path, class: "admin-logo" %>
+        </div>
+        <nav class="sidebar-nav">
+          <ul>
+            <li><%= link_to "Dashboard Home", admin_root_path, class: (controller_name == 'dashboards' ? 'active' : '') %></li>
+            <li><%= link_to "User Management", admin_subscriptions_path, class: (controller_name == 'subscriptions' ? 'active' : '') %></li>
+            <li><%= link_to "Blog Management", admin_posts_path, class: (controller_name == 'posts' ? 'active' : '') %></li>
+            <li><%= link_to "System Logs", admin_system_logs_path, class: (controller_name == 'system_logs' ? 'active' : '') %></li>
+          </ul>
+        </nav>
+        <div class="sidebar-footer">
+          <%= link_to "Back to Site", root_path, class: "btn-back-site" %>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-top-bar">
+          <div class="top-bar-left">
+            <span class="page-title"><%= content_for(:page_title) || "Dashboard" %></span>
+          </div>
+          <div class="top-bar-right">
+            <span class="admin-email"><%= current_user.email %></span>
+            <%= link_to "Logout", destroy_user_session_path, data: { turbo_method: :delete }, class: "admin-logout" %>
+          </div>
+        </header>
+
+        <section class="admin-content">
+          <div class="admin-container">
+            <%= yield %>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+<header class="main-header">
+  <div class="header-container">
+    <div class="header-left">
+      <%= link_to "Home", root_path, class: "nav-logo" %>
+    </div>
+    
+    <nav class="header-center">
+      <ul class="nav-links">
+        <li><%= link_to "News", info_path %></li>
+        <li><%= link_to "Product", product_path %></li>
+        <li><%= link_to "Action", action_path %></li>
+        <li><%= link_to "Together", together_path %></li>
+        <li><%= link_to "Blog", blog_path %></li>
+      </ul>
+    </nav>
+    
+    <div class="header-right">
+      <% if user_signed_in? %>
+        <span class="user-email"><%= current_user.email %></span>
+        <% if current_user.admin? %>
+          <%= link_to "관리자", admin_root_path, class: "btn-admin" %>
+        <% end %>
+        <%= link_to "구독관리", subscriptions_path, class: "btn-sub" %>
+        <%= link_to "로그아웃", destroy_user_session_path, data: { turbo_method: :delete }, class: "btn-logout" %>
+      <% else %>
+        <%= link_to "로그인", new_user_session_path, class: "btn-login" %>
+      <% end %>
+    </div>
+  </div>
+</header>

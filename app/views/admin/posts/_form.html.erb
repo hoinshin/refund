@@ -1,0 +1,27 @@
+<%= form_with(model: [:admin, post], local: true, class: "admin-form") do |f| %>
+  <% if post.errors.any? %>
+    <div class="alert" style="background: #fff0f0; border-left: 4px solid #f02849; padding: 15px; margin-bottom: 25px;">
+      <h4 style="color: #f02849; margin-top: 0;"><%= pluralize(post.errors.count, "error") %> prevented this post from being saved:</h4>
+      <ul style="margin: 0; padding-left: 20px; color: #333;">
+        <% post.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group" style="margin-bottom: 25px;">
+    <%= f.label :title, style: "display: block; font-weight: 600; margin-bottom: 10px; color: #444;" %>
+    <%= f.text_field :title, class: "form-control", placeholder: "Enter post title", style: "width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem;" %>
+  </div>
+
+  <div class="form-group" style="margin-bottom: 25px;">
+    <%= f.label :content, style: "display: block; font-weight: 600; margin-bottom: 10px; color: #444;" %>
+    <%= f.text_area :content, rows: 15, class: "form-control", placeholder: "Write your post content here...", style: "width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; line-height: 1.6;" %>
+  </div>
+
+  <div class="form-actions" style="padding-top: 20px; border-top: 1px solid #eee; display: flex; gap: 15px;">
+    <%= f.submit "Save Post", class: "btn-admin", style: "background-color: #1877f2; cursor: pointer; border: none;" %>
+    <%= link_to "Cancel", admin_posts_path, class: "btn-sub", style: "display: inline-block; vertical-align: middle;" %>
+  </div>
+<% end %>
